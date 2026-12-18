@@ -1,0 +1,15 @@
+
+ ⛅️ wrangler 4.176.0
+────────────────────
+Successfully created tail, expires at 2026-12-18T19:28:27Z
+Connected to tumbli, waiting for logs...
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:35
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:46
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:48
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:50
+GET https://tumbli.laufderhar.workers.dev/es - Ok @ 18/12/2026 14:35:06
+GET https://tumbli.laufderhar.workers.dev/de - Ok @ 18/12/2026 14:35:06
+GET https://tumbli.laufderhar.workers.dev/ar - Ok @ 18/12/2026 14:35:07
+GET https://tumbli.laufderhar.workers.dev/ar/app - Ok @ 18/12/2026 14:35:08
+GET https://tumbli.laufderhar.workers.dev/es/jobs - Ok @ 18/12/2026 14:35:08
+GET https://tumbli.laufderhar.workers.dev/api/email-preview - Ok @ 18/12/2026 14:35:09

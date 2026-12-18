@@ -1,8 +1,7 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 
-async function currentYear() {
-  'use cache';
+function currentYear() {
   return new Date().getFullYear();
 }
 

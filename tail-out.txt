@@ -1,0 +1,78 @@
+
+ ⛅️ wrangler 4.176.0
+────────────────────
+Successfully created tail, expires at 2026-12-18T19:28:27Z
+Connected to tumbli, waiting for logs...
+GET https://tumbli.laufderhar.workers.dev/en - Ok @ 18/12/2026 14:28:36
+  (error) Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+  (error) ⨯ Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+GET https://tumbli.laufderhar.workers.dev./ - Ok @ 18/12/2026 14:28:45
+GET https://tumbli.laufderhar.workers.dev./en - Ok @ 18/12/2026 14:28:45
+  (error) Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+  (error) ⨯ Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+GET https://tumbli.laufderhar.workers.dev/en - Exception Thrown @ 18/12/2026 14:28:50
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+GET https://tumbli.laufderhar.workers.dev/en/jobs - Ok @ 18/12/2026 14:28:50
+  (error) Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+  (error) ⨯ Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+GET https://tumbli.laufderhar.workers.dev/en/app - Exception Thrown @ 18/12/2026 14:28:51
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+GET https://tumbli.laufderhar.workers.dev/en/templates - Exception Thrown @ 18/12/2026 14:28:51
+  (warn) Next.js cannot guarantee that Cache Components will run as expected due to the current runtime's implementation of `setTimeout()`.
+Please report a github issue here: https://github.com/vercel/next.js/issues/new/
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+GET https://tumbli.laufderhar.workers.dev/en/login - Exception Thrown @ 18/12/2026 14:28:52
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mError: The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/[0m
+
+
+GET https://tumbli.laufderhar.workers.dev/ - Ok @ 18/12/2026 14:34:02
+GET https://tumbli.laufderhar.workers.dev/ - Ok @ 18/12/2026 14:34:08
+GET https://tumbli.laufderhar.workers.dev/en - Ok @ 18/12/2026 14:34:09
+GET https://tumbli.laufderhar.workers.dev/en/jobs - Ok @ 18/12/2026 14:34:09
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:10
+  (error) Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+  (error) ⨯ Error: This promise was created by a request that has since ended, so it can never settle. With the handle_cross_request_promise_resolution compatibility flag, a promise can only settle in the request that created it, and settling it after that request ends is dropped.
+GET https://tumbli.laufderhar.workers.dev/en/templates - Ok @ 18/12/2026 14:34:11
+GET https://tumbli.laufderhar.workers.dev/en/login - Ok @ 18/12/2026 14:34:12
+GET https://tumbli.laufderhar.workers.dev/fr/jobs - Ok @ 18/12/2026 14:34:12
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:25
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:35
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:46
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:48
+GET https://tumbli.laufderhar.workers.dev/en/app - Ok @ 18/12/2026 14:34:50
+GET https://tumbli.laufderhar.workers.dev/es - Ok @ 18/12/2026 14:35:06
+GET https://tumbli.laufderhar.workers.dev/de - Ok @ 18/12/2026 14:35:06
+GET https://tumbli.laufderhar.workers.dev/ar - Ok @ 18/12/2026 14:35:07
+GET https://tumbli.laufderhar.workers.dev/ar/app - Ok @ 18/12/2026 14:35:08
+GET https://tumbli.laufderhar.workers.dev/es/jobs - Ok @ 18/12/2026 14:35:08
+GET https://tumbli.laufderhar.workers.dev/api/email-preview - Ok @ 18/12/2026 14:35:09
