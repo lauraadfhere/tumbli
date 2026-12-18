@@ -8,7 +8,7 @@ import Wordmark from './Wordmark';
 import Spinner from './Spinner';
 
 const inputClass =
-  'w-full rounded-xl border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-[#027564] focus:ring-4 focus:ring-[#027564]/15';
+  'w-full rounded-xl border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-zinc-950 focus:ring-4 focus:ring-[#ffd900]/40';
 
 const labelClass =
   'mb-2 block font-ui text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500';
@@ -124,7 +124,7 @@ export default function ProfileSettings() {
       {/* strong grey chrome — matches dashboard */}
       <header className="bg-zinc-800">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <Link href="/app" aria-label="Risette" className="flex items-center gap-3">
+          <Link href="/app" aria-label="Tumbli" className="flex items-center gap-3">
             <Wordmark dark size="text-[1.1rem]" />
           </Link>
           <Link
@@ -144,7 +144,7 @@ export default function ProfileSettings() {
         <div className="mt-8 flex items-center gap-5 rounded-2xl border-2 border-zinc-900/10 bg-white p-5">
           <button
             onClick={() => fileRef.current?.click()}
-            className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-zinc-300 bg-zinc-50 transition hover:border-[#027564]"
+            className="relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-zinc-300 bg-zinc-50 transition hover:border-zinc-950"
           >
             {uploading ? (
               <Spinner className="h-5 w-5 text-zinc-400" />
@@ -234,7 +234,7 @@ export default function ProfileSettings() {
           <div className="mt-5 rounded-2xl border-2 border-zinc-900/10 bg-white p-5">
             <div className="flex items-center justify-between">
               <p className="font-ui text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-900">{t('myCvs')}</p>
-              <Link href="/app/cv/new" className="font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-[#027564] transition hover:text-[#015c4f]">
+              <Link href="/app/cv/new" className="font-ui text-[11px] font-bold uppercase tracking-[0.1em] text-zinc-950 transition hover:text-zinc-800">
                 + {t('newCv')}
               </Link>
             </div>
@@ -275,12 +275,12 @@ export default function ProfileSettings() {
           <button
             onClick={save}
             disabled={saving}
-            className="flex h-11 items-center justify-center rounded-full bg-[#027564] px-8 font-ui text-xs font-bold uppercase tracking-[0.12em] text-white shadow-md shadow-[#027564]/25 transition hover:-translate-y-px hover:bg-[#015c4f] disabled:translate-y-0 disabled:opacity-60"
+            className="flex h-11 items-center justify-center rounded-full bg-zinc-950 px-8 font-ui text-xs font-bold uppercase tracking-[0.12em] text-white shadow-md shadow-zinc-950/20 transition hover:-translate-y-px hover:bg-zinc-800 disabled:translate-y-0 disabled:opacity-60"
           >
             {saving ? t('saving') : t('save')}
           </button>
           {saved && (
-            <span className="flex items-center gap-1.5 text-sm font-medium text-[#027564]">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-zinc-950">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M20 6 9 17l-5-5" />
               </svg>

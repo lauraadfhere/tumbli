@@ -8,7 +8,7 @@ import Wordmark from '@/components/Wordmark';
 import Spinner from '@/components/Spinner';
 
 const inputClass =
-  'w-full rounded-none border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-[#027564] focus:ring-4 focus:ring-[#027564]/15';
+  'w-full rounded-none border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-zinc-950 focus:ring-4 focus:ring-[#ffd900]/40';
 
 function SocialButton({
   icon,
@@ -98,7 +98,7 @@ export default function LoginForm() {
     <div className="fade-up w-full max-w-sm">
       <div className="border-2 border-zinc-900/10 bg-white p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.18)]">
         <div className="text-center">
-          <Link href="/" aria-label="Risette home" className="inline-block">
+          <Link href="/" aria-label="Tumbli home" className="inline-block">
             <Wordmark size="text-[1.6rem]" />
           </Link>
           <h1 className="mt-5 font-alt text-2xl font-medium tracking-tight text-zinc-950">
@@ -223,7 +223,7 @@ export default function LoginForm() {
               type="button"
               disabled={loading}
               onClick={() => demoLogin('hiring@itool.dev', 'ItoolHire2024!')}
-              className="flex h-10 items-center justify-center rounded-none border-2 border-[#027564] text-[11px] font-ui font-bold uppercase tracking-[0.1em] text-[#027564] transition hover:bg-[#027564] hover:text-white disabled:opacity-50"
+              className="flex h-10 items-center justify-center rounded-none border-2 border-zinc-950 text-[11px] font-ui font-bold uppercase tracking-[0.1em] text-zinc-950 transition hover:bg-zinc-950 hover:text-white disabled:opacity-50"
             >
               {t('demoEmployer')}
             </button>

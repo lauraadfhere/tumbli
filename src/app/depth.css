@@ -1,0 +1,468 @@
+/* Depth layer — cloned stronger from krabben.co.uk depth + store chrome.
+   Surface treatment only: panels, elevation, rules, cover/shelf chrome. */
+
+:root {
+  --ink: #171717;
+  --yellow: #ffd900;
+  --paper: #ffffff;
+  --brand-yellow: #ffd900;
+  --brand-yellow-deep: #e8bc00;
+  --brand-yellow-soft: #fff8d6;
+  --brand-ink: #18181b;
+  --brand-ink-soft: #3d3d3d;
+  --surface: #ffffff;
+  --surface-muted: #f4f3ef;
+  --surface-elevated: #ffffff;
+  --line: #ebe7dc;
+  --panel: #f6f5f1;
+  --panel-head: #ebe9e2;
+  --panel-rule: #dcd8cc;
+  --panel-pad: clamp(0.9rem, 2vw, 1.25rem);
+  --elev-1: 0 1px 2px rgba(23, 20, 12, 0.06), 0 1px 3px rgba(23, 20, 12, 0.08);
+  --elev-2: 0 2px 6px rgba(23, 20, 12, 0.08), 0 12px 28px -14px rgba(23, 20, 12, 0.28);
+  --elev-3: 0 12px 40px rgba(23, 20, 12, 0.14), 0 2px 6px rgba(23, 20, 12, 0.08);
+  --shadow-xs: 0 1px 2px rgba(26, 26, 26, 0.05);
+  --shadow-soft: 0 4px 14px rgba(26, 26, 26, 0.07), 0 1px 3px rgba(26, 26, 26, 0.04);
+  --shadow-card: 0 8px 28px rgba(26, 26, 26, 0.09), 0 2px 6px rgba(26, 26, 26, 0.04);
+  --shadow-cover: 0 14px 36px rgba(26, 26, 26, 0.16), 0 4px 10px rgba(26, 26, 26, 0.06);
+  --shadow-float: 0 20px 50px rgba(26, 26, 26, 0.14), 0 6px 14px rgba(26, 26, 26, 0.08);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --highlight-dark: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --inset-field: inset 0 1px 2px rgba(23, 20, 12, 0.12);
+}
+
+html {
+  scrollbar-color: #b8b3a5 transparent;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--brand-ink);
+}
+
+input[type='checkbox'],
+input[type='radio'],
+progress {
+  accent-color: var(--brand-ink);
+}
+
+/* ——— App shell ——— */
+.site-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--surface-muted);
+  color: var(--brand-ink);
+}
+
+.site-shell--marketing {
+  background: var(--paper);
+}
+
+/* ——— Header chrome (krabben yellow band) ——— */
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-header--hero {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.site-header--solid {
+  background: var(--brand-yellow);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+  box-shadow: var(--elev-1), var(--highlight);
+}
+
+.site-header--scrolled {
+  background: color-mix(in srgb, var(--brand-yellow) 96%, white);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+  box-shadow: var(--elev-2), var(--highlight);
+  backdrop-filter: blur(8px);
+}
+
+.site-header-dropdown {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--elev-3);
+}
+
+.site-header-dropdown a:hover {
+  background: var(--panel);
+  color: var(--brand-ink);
+}
+
+/* ——— Section titles: short ink bar ——— */
+.depth-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.depth-heading::before {
+  width: 5px;
+  height: 0.85em;
+  flex: 0 0 5px;
+  background: var(--brand-ink);
+  content: '';
+}
+
+.depth-heading--light::before {
+  background: var(--brand-yellow);
+}
+
+/* ——— Panels with header strip ——— */
+.depth-panel {
+  padding: 0 var(--panel-pad) var(--panel-pad);
+  border: 1px solid var(--panel-rule);
+  background: var(--panel);
+  box-shadow: var(--elev-1);
+}
+
+.depth-panel-head {
+  margin: 0 calc(-1 * var(--panel-pad)) var(--panel-pad);
+  padding: 0.7rem var(--panel-pad);
+  border-bottom: 1px solid var(--panel-rule);
+  background: linear-gradient(#efede7, var(--panel-head));
+  box-shadow: var(--highlight);
+}
+
+.depth-panel-head h2,
+.depth-panel-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.depth-panel--raised {
+  box-shadow: var(--elev-2);
+  background: linear-gradient(#fff, var(--panel));
+}
+
+/* ——— Tiles / discovery cards ——— */
+.depth-tile {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--elev-1), var(--highlight);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.depth-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-ink);
+  box-shadow: var(--elev-2);
+}
+
+.depth-tile--ink:hover {
+  background: var(--brand-ink);
+  color: #fff;
+  box-shadow: var(--elev-3), 0 0 0 1px var(--brand-yellow);
+}
+
+/* ——— FAQ accordion ——— */
+.depth-faq-head {
+  margin-bottom: 0;
+  padding-inline: var(--panel-pad);
+  border: 1px solid var(--panel-rule);
+  background: linear-gradient(#efede7, var(--panel-head));
+  box-shadow: var(--highlight);
+}
+
+.depth-faq-list {
+  gap: 0;
+  border: 1px solid var(--panel-rule);
+  border-top: 0;
+  box-shadow: var(--elev-1);
+}
+
+.depth-faq-list details {
+  background: var(--panel);
+}
+
+.depth-faq-list details + details {
+  border-top: 1px solid var(--panel-rule);
+}
+
+.depth-faq-list details[open] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: #fff;
+}
+
+.depth-faq-list summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1rem var(--panel-pad);
+  font-weight: 600;
+}
+
+.depth-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.depth-faq-list summary:hover {
+  background: rgba(23, 20, 12, 0.03);
+}
+
+.depth-faq-list details > div {
+  padding: 0 var(--panel-pad) 1.1rem;
+  color: #52525b;
+  line-height: 1.65;
+}
+
+/* ——— Cards / forms / operate surfaces ——— */
+.depth-card {
+  background: #fff;
+  border: 1px solid var(--panel-rule);
+  box-shadow: var(--elev-2), var(--highlight);
+}
+
+.depth-card--float {
+  box-shadow: var(--elev-3);
+}
+
+.depth-metric {
+  border: 1px solid var(--panel-rule);
+  background: linear-gradient(#fff, #faf9f6);
+  box-shadow: var(--elev-1), var(--highlight);
+}
+
+.depth-metric--accent {
+  border-color: #e6d37a;
+  background: linear-gradient(#fffdf6, #fff6d6);
+}
+
+.depth-toolbar {
+  padding: 0.65rem var(--panel-pad);
+  border: 1px solid var(--panel-rule);
+  background: linear-gradient(#f3f2ee, var(--panel-head));
+  box-shadow: var(--highlight), var(--elev-1);
+}
+
+.depth-field {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--inset-field);
+}
+
+.depth-field:focus,
+.depth-field:focus-within {
+  border-color: var(--brand-ink);
+  box-shadow: inset 0 0 0 1px var(--brand-ink), var(--inset-field);
+  outline: none;
+}
+
+/* ——— CTAs ——— */
+.depth-cta {
+  background: linear-gradient(#ffdf3d, var(--brand-yellow));
+  box-shadow: var(--elev-1), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.depth-cta:hover {
+  background: linear-gradient(#ffd826, #f5cc00);
+  box-shadow: var(--elev-2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.depth-cta:active {
+  transform: none;
+  box-shadow: inset 0 1px 3px rgba(23, 20, 12, 0.25);
+}
+
+.depth-cta--ink {
+  background: linear-gradient(#2a2a2a, #18181b);
+  color: var(--brand-yellow);
+  box-shadow: var(--elev-1), var(--highlight-dark);
+}
+
+.depth-cta--ink:hover {
+  background: linear-gradient(#3a3a3a, #222);
+  box-shadow: var(--elev-2), var(--highlight-dark);
+}
+
+.depth-cta--ghost {
+  border: 1px solid var(--brand-ink);
+  background: transparent;
+  box-shadow: var(--elev-1);
+}
+
+.depth-cta--ghost:hover {
+  background: var(--brand-ink);
+  color: var(--brand-yellow);
+}
+
+/* ——— Dark band ——— */
+.depth-band-dark {
+  background: #0a0a0a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.depth-band-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: var(--elev-1);
+}
+
+.depth-band-panel:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: color-mix(in srgb, var(--brand-yellow) 50%, transparent);
+}
+
+/* ——— Footer ——— */
+.depth-footer-top {
+  border-top: 1px solid rgba(26, 26, 26, 0.12);
+  background: linear-gradient(#ffe566, var(--brand-yellow));
+  box-shadow: var(--highlight), 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.depth-footer-bottom {
+  background: #0a0a0a;
+  box-shadow:
+    inset 0 1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ——— Template covers ——— */
+.cv-cover {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--shadow-cover);
+  isolation: isolate;
+}
+
+.cv-cover-shelf {
+  display: grid;
+  gap: 1.35rem 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .cv-cover-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cv-cover-shelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .cv-cover-shelf {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.depth-chip {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--elev-1);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.depth-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-ink);
+  box-shadow: var(--elev-2);
+}
+
+.depth-chip.is-active {
+  background: var(--brand-yellow);
+  border-color: var(--brand-ink);
+  box-shadow: var(--elev-1), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* ——— Legal / prose ——— */
+.depth-prose {
+  max-width: 48rem;
+}
+
+.depth-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.depth-prose p,
+.depth-prose li {
+  color: #3f3f46;
+  line-height: 1.7;
+}
+
+.depth-prose ul {
+  margin: 0.75rem 0 1rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+/* ——— Auth / operate portal ——— */
+.portal-page {
+  min-height: 100vh;
+  background: var(--surface-muted);
+}
+
+.portal-panel,
+.auth-entry-card {
+  border: 1px solid var(--panel-rule);
+  background: #fff;
+  box-shadow: var(--shadow-card), var(--highlight);
+  border-radius: 1rem;
+}
+
+/* ——— Marketing section rhythm ——— */
+.depth-section {
+  position: relative;
+}
+
+.depth-section--paper {
+  background: var(--surface-muted);
+  border-block: 1px solid var(--panel-rule);
+}
+
+.depth-section--yellow {
+  background: var(--brand-yellow);
+}
+
+.depth-rule {
+  height: 1px;
+  background: var(--panel-rule);
+  box-shadow: var(--highlight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-tile,
+  .depth-chip,
+  .depth-cta,
+  .cv-cover {
+    transition: none;
+  }
+
+  .depth-tile:hover,
+  .depth-chip:hover,
+  .depth-cta:hover {
+    transform: none;
+  }
+}

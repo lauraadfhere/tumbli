@@ -10,7 +10,7 @@ import Wordmark from '@/components/Wordmark';
 import Spinner from '@/components/Spinner';
 
 const inputClass =
-  'w-full rounded-none border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-[#027564] focus:ring-4 focus:ring-[#027564]/15';
+  'w-full rounded-none border-2 border-zinc-900/85 bg-white px-4 py-3 text-sm font-medium text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-zinc-950 focus:ring-4 focus:ring-[#ffd900]/40';
 
 const labelClass =
   'mb-2 block font-ui text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500';
@@ -51,7 +51,7 @@ export default function SignupForm() {
   return (
     <div className="fade-up w-full max-w-sm">
       <div className="mb-8 text-center lg:text-start">
-        <Link href="/" aria-label="Risette home" className="inline-block">
+        <Link href="/" aria-label="Tumbli home" className="inline-block">
           <Wordmark />
         </Link>
         <h1 className="mt-6 font-alt text-3xl font-medium tracking-tight text-zinc-950">
@@ -91,17 +91,17 @@ export default function SignupForm() {
                   aria-pressed={active}
                   className={`rounded-none border-2 p-3.5 text-start transition ${
                     active
-                      ? 'border-[#027564] bg-[#027564]/[0.06]'
+                      ? 'border-zinc-950 bg-zinc-950/[0.06]'
                       : 'border-zinc-200 bg-white hover:border-zinc-400'
                   }`}
                 >
                   <span className="flex items-center gap-2">
                     <span
                       className={`flex h-4 w-4 items-center justify-center rounded-full border-2 transition-colors ${
-                        active ? 'border-[#027564]' : 'border-zinc-300'
+                        active ? 'border-zinc-950' : 'border-zinc-300'
                       }`}
                     >
-                      {active && <span className="h-2 w-2 rounded-full bg-[#027564]" />}
+                      {active && <span className="h-2 w-2 rounded-full bg-zinc-950" />}
                     </span>
                     <span className="font-alt text-sm font-medium text-zinc-950">{t(type)}</span>
                   </span>
@@ -162,7 +162,7 @@ export default function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex h-12 w-full items-center justify-center rounded-none bg-[#027564] text-sm font-ui font-bold uppercase tracking-[0.08em] text-white shadow-md shadow-[#027564]/25 transition-all duration-200 hover:-translate-y-px hover:bg-[#015c4f] hover:shadow-lg disabled:translate-y-0 disabled:opacity-60"
+          className="flex h-12 w-full items-center justify-center rounded-none bg-zinc-950 text-sm font-ui font-bold uppercase tracking-[0.08em] text-white shadow-md shadow-zinc-950/20 transition-all duration-200 hover:-translate-y-px hover:bg-zinc-800 hover:shadow-lg disabled:translate-y-0 disabled:opacity-60"
         >
           {loading ? <Spinner className="h-5 w-5 text-white" /> : t('signupButton')}
         </button>

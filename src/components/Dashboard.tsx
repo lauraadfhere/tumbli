@@ -305,7 +305,7 @@ export default function Dashboard() {
       <header className="sticky top-0 z-40 border-b-2 border-zinc-950/10 bg-[#ffd900]">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
           <div className="flex items-center gap-8">
-            <Link href="/" aria-label="Risette home" className="text-zinc-950">
+            <Link href="/" aria-label="Tumbli home" className="text-zinc-950">
               <Wordmark />
             </Link>
             {/* Mode switcher — CV Builder / Job Seeker */}
@@ -1091,7 +1091,7 @@ export default function Dashboard() {
               {label: tf('pricing'), href: '/pricing'},
               {label: tf('dashboard'), href: '/app'},
               {label: tp('profileTitle'), href: '/app/profile'},
-              {label: tf('contactUs'), href: 'mailto:hello@risette.app'},
+              {label: tf('contactUs'), href: '/contact'},
             ] as const).map((link, i) => (
               <span key={link.href + link.label} className="flex items-center gap-3">
                 {i > 0 && <span className="h-3 w-px bg-white/20" aria-hidden="true" />}
@@ -1133,7 +1133,7 @@ export default function Dashboard() {
           </div>
           <div className="flex max-w-lg flex-col items-center gap-1.5 text-center">
             <span className="text-[11px] font-medium text-zinc-500">
-              © {nowTs ? new Date(nowTs).getFullYear() : '…'} Risette Ltd. {tf('rights')}
+              © {nowTs ? new Date(nowTs).getFullYear() : '…'} Tumbli Ltd. {tf('rights')}
             </span>
             <span className="text-[10px] leading-relaxed text-zinc-600">{tf('legalEntity')}</span>
             <span className="text-[10px] leading-relaxed text-zinc-600">{tf('trademark')}</span>

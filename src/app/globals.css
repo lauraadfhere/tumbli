@@ -3,7 +3,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: #027564;
+  --color-accent: var(--brand-yellow);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-ink: var(--brand-ink);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-zilla);
@@ -14,9 +18,13 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #faf9f6;
   --foreground: #18181b;
-  --accent: #027564;
+  --accent: #ffd900;
+  --brand-yellow: #ffd900;
+  --brand-ink: #18181b;
+  --surface-muted: #f4f3ef;
+  --line: #ebe7dc;
 }
 
 html {
@@ -30,13 +38,13 @@ body {
 }
 
 ::selection {
-  background: #027564;
-  color: #ffffff;
+  background: #ffd900;
+  color: #18181b;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: #b8b3a5 transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
@@ -227,7 +235,7 @@ body {
 }
 
 .link-wave {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4' viewBox='0 0 16 4'%3E%3Cpath d='M0 2 Q2 0 4 2 T8 2 T12 2 T16 2' fill='none' stroke='%23027564' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='4' viewBox='0 0 16 4'%3E%3Cpath d='M0 2 Q2 0 4 2 T8 2 T12 2 T16 2' fill='none' stroke='%2318181b' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 
 .link-wave-light {
@@ -245,12 +253,13 @@ body {
   animation: wave-slide 0.7s linear infinite;
 }
 
-/* Strong focus ring — same accent, visible everywhere */
+/* Strong focus ring — ink + yellow brand */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #027564;
+  outline: 2px solid #18181b;
   outline-offset: 2px;
   border-radius: 3px;
+  box-shadow: 0 0 0 3px rgba(255, 217, 0, 0.45);
 }
 
 @media print {

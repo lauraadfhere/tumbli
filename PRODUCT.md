@@ -1,10 +1,11 @@
 # PRODUCT.md — ITOOL
 
 ## What it is
-ITOOL (spec working name: CVForge) is a **CV-builder-first** web platform. The CV
-engine is the core product: fast, ATS-friendly resume building with live preview,
-templates, PDF export, multi-language and AI help. Layered on top is a **job
-board** where employers post jobs and candidates apply with their CV in one click.
+**Tumbli** (repo/spec legacy names: ITOOL / CVForge) is a **CV-builder-first** web
+platform. The CV engine is the core product: fast, ATS-friendly resume building with
+live preview, templates (including a 1000+ Word .docx library), PDF export,
+multi-language and AI help. Layered on top is a **job board** where employers post
+jobs and candidates apply with their CV in one click.
 
 ## Why it exists
 CV builders acquire candidates cheaply; jobs monetize employers. A CV built on the
@@ -37,5 +38,5 @@ server-side only (`PARSE_MASTER_KEY`), never in client bundles.
 
 ## Platform
 Web (Next.js). Modes: landing/pricing = Persuade; app/editor/dashboard = Operate.
-Visual direction committed: **black monochrome** (Linear/Vercel-grade dark), brand
-wordmark "ITOOL" in italic serif.
+Visual direction: **krabben-style depth** (paper panels, soft elevation, ink rules)
+on a yellow/ink Tumbli brand surface. Logo: `public/brand/tumbli-logo.png`.

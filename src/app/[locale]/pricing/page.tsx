@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 function RedCheck() {
   return (
     <svg
-      width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#027564"
+      width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18181b"
       strokeWidth="2.5" aria-hidden="true" className="mt-[3px] shrink-0"
     >
       <path d="M20 6 9 17l-5-5" />
@@ -71,12 +71,12 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
                 key={plan.name}
                 className={`relative flex flex-col rounded-2xl p-7 transition duration-200 ${
                   plan.featured
-                    ? 'border-2 border-[#027564] bg-white shadow-[0_24px_60px_-16px_rgba(2,117,100,0.3)] lg:-translate-y-2'
+                    ? 'border-2 border-zinc-950 bg-white shadow-[0_24px_60px_-16px_rgba(24,24,27,0.25)] lg:-translate-y-2'
                     : 'border border-zinc-200 bg-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-900/[0.06]'
                 }`}
               >
                 {plan.badge && (
-                  <span className="absolute right-5 top-5 rounded-full bg-[#027564] px-2.5 py-0.5 text-[11px] font-ui font-semibold uppercase tracking-wide text-white">
+                  <span className="absolute right-5 top-5 rounded-full bg-zinc-950 px-2.5 py-0.5 text-[11px] font-ui font-semibold uppercase tracking-wide text-white">
                     {plan.badge}
                   </span>
                 )}
@@ -102,7 +102,7 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
                   href="/signup"
                   className={`mt-8 flex h-11 items-center justify-center rounded-full text-xs font-ui font-bold uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-px ${
                     plan.featured
-                      ? 'bg-[#027564] text-white shadow-md shadow-[#027564]/25 hover:bg-[#015c4f] hover:shadow-lg'
+                      ? 'bg-zinc-950 text-white shadow-md shadow-zinc-950/20 hover:bg-zinc-800 hover:shadow-lg'
                       : 'border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-white'
                   }`}
                 >
@@ -130,14 +130,14 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
               {faqs.map((f, i) => (
                 <details
                   key={f.q}
-                  className="group rounded-xl border-2 border-zinc-950/85 bg-white open:border-[#027564]"
+                  className="group rounded-xl border-2 border-zinc-950/85 bg-white open:border-zinc-950"
                 >
                   <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-zinc-950 font-mono text-[11px] font-bold text-[#ffd900]">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="text-sm font-semibold text-zinc-950">{f.q}</span>
-                    <span className="ml-auto text-lg font-light leading-none text-zinc-400 transition-transform duration-200 group-open:rotate-45 group-open:text-[#027564]">
+                    <span className="ml-auto text-lg font-light leading-none text-zinc-400 transition-transform duration-200 group-open:rotate-45 group-open:text-zinc-950">
                       +
                     </span>
                   </summary>
@@ -149,8 +149,8 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
             <div className="mt-10 flex items-center justify-between border-t-2 border-zinc-950/15 pt-6">
               <p className="text-sm font-semibold text-zinc-950">{t('faqContact')}</p>
               <a
-                href="mailto:hello@risette.app"
-                className="flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-[11px] font-ui font-bold uppercase tracking-[0.12em] text-[#ffd900] transition hover:bg-[#027564] hover:text-white"
+                href="mailto:hello@tumbli.app"
+                className="flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-[11px] font-ui font-bold uppercase tracking-[0.12em] text-[#ffd900] transition hover:bg-zinc-950 hover:text-white"
               >
                 {t('faqContactCta')} <span aria-hidden="true">→</span>
               </a>

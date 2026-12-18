@@ -13,7 +13,7 @@ export const BRAND_YELLOW = '#ffd900';
 export const BRAND_BLACK = '#18181b';
 
 /**
- * Risette-branded email shell — table-based, inline CSS (email-client safe).
+ * Tumbli-branded email shell — table-based, inline CSS (email-client safe).
  * Logo is a pure-HTML » tile so it renders even with remote images blocked.
  */
 export function brandedEmail({
@@ -46,14 +46,14 @@ ${preheader ? `<div style="display:none;max-height:0;overflow:hidden;">${esc(pre
     <tr><td style="background:${BRAND_YELLOW};padding:20px 40px;">
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>
         <td style="background:${BRAND_BLACK};color:${BRAND_YELLOW};font:bold 20px Arial,Helvetica,sans-serif;width:34px;height:34px;border-radius:6px;text-align:center;vertical-align:middle;">&#187;</td>
-        <td style="padding-left:10px;font:bold 20px Arial,Helvetica,sans-serif;color:${BRAND_BLACK};letter-spacing:-0.5px;">Risette</td>
+        <td style="padding-left:10px;font:bold 20px Arial,Helvetica,sans-serif;color:${BRAND_BLACK};letter-spacing:-0.5px;">Tumbli</td>
       </tr></table>
     </td></tr>
     <tr><td style="padding:32px 40px 8px;font:bold 22px Arial,Helvetica,sans-serif;color:${BRAND_BLACK};">${esc(heading)}</td></tr>
     <tr><td style="padding:8px 40px 0;font:15px/1.6 Arial,Helvetica,sans-serif;color:#3f3f46;">${bodyHtml}</td></tr>
     ${cta}
     <tr><td style="padding:32px 40px;font:12px/1.5 Arial,Helvetica,sans-serif;color:#a1a1aa;border-top:1px solid #f4f4f5;margin-top:32px;">
-      Sent by Risette &mdash; your CV &amp; job-search workspace.
+      Sent by Tumbli &mdash; your CV &amp; job-search workspace.
     </td></tr>
   </table>
 </td></tr>
@@ -67,10 +67,10 @@ export function notificationEmail(kind: NotificationKind, jobTitle: string, appU
   switch (kind) {
     case 'welcome':
       return {
-        subject: 'Welcome to Risette',
-        text: 'Welcome to Risette — pick a pre-filled template, tailor it to the role, and export to PDF, Word or LaTeX.',
+        subject: 'Welcome to Tumbli',
+        text: 'Welcome to Tumbli — pick a pre-filled template, tailor it to the role, and export to PDF, Word or LaTeX.',
         html: brandedEmail({
-          heading: 'Welcome to Risette',
+          heading: 'Welcome to Tumbli',
           preheader: 'Your CV workspace is ready.',
           bodyHtml: `<p style="margin:0 0 12px;">Your workspace is ready. Pick a <b>pre-filled template</b>, tailor it to the role, and export to PDF, Word or LaTeX.</p><p style="margin:0;">You can also scan your CV against a job description with the built-in ATS check.</p>`,
           ctaLabel: 'Create your CV',
@@ -140,7 +140,7 @@ export function notificationEmail(kind: NotificationKind, jobTitle: string, appU
     case 'jobLive':
       return {
         subject: `Your job is live${jobTitle ? ` — ${jobTitle}` : ''}`,
-        text: `${jobTitle || 'Your job'} is now visible to candidates on Risette.`,
+        text: `${jobTitle || 'Your job'} is now visible to candidates on Tumbli.`,
         html: brandedEmail({
           heading: 'Your job is live',
           preheader: `${jobTitle || 'Your job'} is now visible to candidates.`,

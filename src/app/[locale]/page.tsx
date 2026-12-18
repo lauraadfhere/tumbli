@@ -6,7 +6,9 @@ import Footer from '@/components/Footer';
 
 import ScrollFloat from '@/components/ScrollFloat';
 import TemplateCarousel from '@/components/TemplateCarousel';
+import {WordCoverCard} from '@/components/CvCoverCard';
 import {CV_TEMPLATES} from '@/lib/cv';
+import {WORD_LIBRARY} from '@/lib/word-library';
 
 function FeatureIcon({name}: {name: string}) {
   const paths: Record<string, React.ReactNode> = {
@@ -62,7 +64,7 @@ function RedCheck() {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#027564"
+      stroke="#18181b"
       strokeWidth="2.5"
       aria-hidden="true"
       className="mt-[3px] shrink-0"
@@ -132,12 +134,12 @@ export default async function HomePage({
   ];
 
   return (
-    <div className="flex min-h-screen flex-col" style={{zoom: 1.1} as React.CSSProperties}>
+    <div className="site-shell site-shell--marketing flex min-h-screen flex-col">
       <Navbar lightHero />
 
-      {/* Hero — full-bleed yellow, centered, black bubble art above */}
-      <section className="relative bg-[#ffd900]">
-        <div className="mx-auto max-w-3xl px-6 pb-10 pt-8 text-center sm:pt-9">
+      {/* Hero — full-bleed yellow band (krabben store-hero depth) */}
+      <section className="depth-section--yellow relative pt-16">
+        <div className="mx-auto max-w-3xl px-6 pb-12 pt-8 text-center sm:pt-10">
           {/* Paper-plane art with dotted trail */}
           <svg
             aria-hidden="true"
@@ -170,7 +172,7 @@ export default async function HomePage({
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
             <Link
               href="/signup"
-              className="group inline-flex items-center rounded bg-zinc-950 px-6 py-2.5 text-xs font-ui font-bold uppercase tracking-[0.12em] text-[#ffd900] shadow-[0_10px_28px_-8px_rgba(0,0,0,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.45)]"
+              className="depth-cta depth-cta--ink group inline-flex items-center rounded px-6 py-2.5 text-xs font-ui font-bold uppercase tracking-[0.12em]"
             >
               <span className="relative pb-0.5">
                 {t('ctaCv')}
@@ -209,17 +211,14 @@ export default async function HomePage({
         </a>
       </section>
 
-      {/* Sectors — industry cards right after the hero */}
-      <section id="sectors" className="border-y-2 border-zinc-950 bg-zinc-200">
+      {/* Sectors — depth tiles */}
+      <section id="sectors" className="depth-section--paper">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="text-center">
-            <span className="inline-block rounded-full border-2 border-zinc-950 bg-[#ffd900] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-950 shadow-[3px_3px_0_#18181b]">
-              » {t('eyebrowSectors')}
-            </span>
-            <h2 className="mx-auto mt-4 max-w-2xl font-semibold text-3xl tracking-tight text-zinc-950 sm:text-4xl [font-family:Arial,Helvetica,sans-serif]">
+            <h2 className="depth-heading mx-auto justify-center font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
               {t('sectorsTitle')}
             </h2>
-            <p className="mt-3 text-sm text-zinc-500 [font-family:Arial,Helvetica,sans-serif]">{t('sectorsSub')}</p>
+            <p className="mt-3 text-sm text-zinc-600">{t('sectorsSub')}</p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {[
@@ -234,15 +233,15 @@ export default async function HomePage({
             ].map((s) => (
               <Link
                 key={s.key}
-                href="/app"
-                className="group flex flex-col gap-3 rounded-lg border-2 border-zinc-950 bg-white p-5 shadow-[4px_4px_0_rgba(24,24,27,0.25)] transition hover:-translate-y-1 hover:bg-zinc-950 hover:shadow-[6px_6px_0_#ffd900]"
+                href="/jobs"
+                className="depth-tile depth-tile--ink group flex flex-col gap-3 rounded-xl p-5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ffd900] text-zinc-950 transition group-hover:shadow-[2px_2px_0_rgba(255,217,0,0.4)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ffd900] text-zinc-950 shadow-[var(--elev-1)]">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {s.icon}
                   </svg>
                 </span>
-                <span className="text-sm font-bold text-zinc-950 transition group-hover:text-white [font-family:Arial,Helvetica,sans-serif]">{t(`${s.key}Name`)}</span>
+                <span className="text-sm font-bold text-zinc-950 transition group-hover:text-white">{t(`${s.key}Name`)}</span>
                 <span className="mt-auto flex items-center gap-1 text-xs font-semibold text-zinc-500 transition group-hover:text-[#ffd900]">
                   {t('secJobs')}
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -255,47 +254,83 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Templates — Enhancv-style fanned carousel right under the hero */}
-      <section id="templates" className="scroll-mt-24 border-b-2 border-zinc-950 bg-[#eceaf4]">
+      {/* Templates — cover shelf like popular CV builders */}
+      <section id="templates" className="depth-section--paper scroll-mt-24">
         <div className="mx-auto max-w-6xl px-6 py-16 text-center">
-          <span className="inline-block rounded-full border-2 border-zinc-950 bg-white px-4 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-950 shadow-[3px_3px_0_#18181b]">
-            » {t('eyebrowTpl')}
-          </span>
-          <h2 className="mx-auto mt-4 max-w-2xl font-semibold text-3xl tracking-tight text-zinc-950 sm:text-4xl [font-family:Arial,Helvetica,sans-serif]">
+          <h2 className="depth-heading mx-auto justify-center font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
             {t('carouselTitle')}
           </h2>
           <div className="mt-8">
             <TemplateCarousel
               templates={CV_TEMPLATES}
-              names={[t('tplClassic'), t('tplModern'), t('tplMinimal'), t('tplSerif')]}
+              names={[t('tplClassic'), t('tplModern'), t('tplMinimal'), t('tplSerif'), t('tplOnyx')]}
               atsLabel={t('atsTag')}
               useLabel={t('useTemplate')}
               prevLabel={t('carouselPrev')}
               nextLabel={t('carouselNext')}
             />
           </div>
+          <Link
+            href="/templates"
+            className="depth-cta--ghost mt-8 inline-flex items-center gap-2 rounded px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-zinc-950"
+          >
+            {t('browseAllTemplates')}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
-      {/* Features — black band, hero-cloned yellow accents */}
-      <section id="features" className="scroll-mt-24 bg-zinc-950">
+      {/* Word cover shelf teaser */}
+      <section id="word-library" className="scroll-mt-24 border-b border-[var(--panel-rule)] bg-[var(--panel)]">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="depth-heading font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
+                {t('wordShelfTitle')}
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-600">{t('wordShelfSub')}</p>
+            </div>
+            <Link
+              href="/templates"
+              className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-950 underline underline-offset-4"
+            >
+              {t('wordShelfCta')}
+            </Link>
+          </div>
+          <div className="cv-cover-shelf mt-10">
+            {WORD_LIBRARY.items.slice(0, 10).map((item) => (
+              <WordCoverCard
+                key={item.id}
+                title={item.name}
+                meta={`${item.level} · ${item.industry}`}
+                accentHex={item.accentHex}
+                layout={item.layout}
+                downloadHref={item.file}
+                editorHref={`/app/cv/new?template=${item.engineTemplate}`}
+                downloadLabel={t('wordShelfDl')}
+                editorLabel={t('useTemplate')}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features — deep dark band */}
+      <section id="features" className="depth-band-dark scroll-mt-24">
         <div className="mx-auto max-w-6xl px-6 pb-24 pt-20">
-          <p className="text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-[#ffd900]">
-            {t('eyebrowFeatures')}
-          </p>
-          <h2 className="mt-3 max-w-3xl font-semibold text-4xl tracking-tight text-white [font-family:Arial,Helvetica,sans-serif] sm:text-5xl">
+          <h2 className="depth-heading depth-heading--light max-w-3xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             {t('featuresTitleA')}{' '}
             <span className="inline-block -rotate-1 rounded bg-[#ffd900] px-3 py-0.5 text-zinc-950">
               {t('featuresTitleB')}
             </span>
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-400 [font-family:Arial,Helvetica,sans-serif]">{t('featuresSub')}</p>
+          <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-400">{t('featuresSub')}</p>
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({key}, i) => (
               <div
                 key={key}
-                className="group/feat relative rounded-2xl border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-[#ffd900]/50 hover:bg-white/[0.08] hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]"
+                className="depth-band-panel group/feat relative rounded-2xl p-6 transition duration-200 hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffd900] text-zinc-950 shadow-md transition-transform duration-200 group-hover/feat:scale-110">
@@ -305,48 +340,46 @@ export default async function HomePage({
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight text-white [font-family:Arial,Helvetica,sans-serif]">
+                <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">
                   {t(`${key}.title`)}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-400 [font-family:Arial,Helvetica,sans-serif]">{t(`${key}.desc`)}</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">{t(`${key}.desc`)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Jobs — black band, "Stories."-style */}
-      <section id="jobs" className="scroll-mt-24 bg-zinc-950">
+      {/* Jobs — black band */}
+      <section id="jobs" className="depth-band-dark scroll-mt-24">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.2fr]">
             <div>
-              <p className="text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-[#ffd900]">
-                {t('eyebrowJobs')}
-              </p>
-              <h2 className="mt-3 font-alt font-medium text-4xl tracking-tight text-white sm:text-5xl">
+              <h2 className="depth-heading depth-heading--light font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
                 Jobs<span className="text-[#ffd900]">.</span>
               </h2>
               <p className="mt-4 max-w-md text-lg leading-8 text-zinc-400">{t('jobsSub')}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href="/signup"
-                  className="rounded bg-[#ffd900] px-6 py-3 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-950 shadow-lg shadow-[#ffd900]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#ffd900]/30"
+                  href="/app/post-job"
+                  className="depth-cta inline-flex rounded px-6 py-3 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-950"
                 >
                   {t('jobsCtaEmployer')}
                 </Link>
-                <a
-                  href="#pricing"
+                <Link
+                  href="/jobs"
                   className="link-wave-light px-1 py-3 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-100 transition-colors hover:text-white"
                 >
                   {t('jobsCtaBrowse')}
-                </a>
+                </Link>
               </div>
             </div>
-            <ul className="divide-y divide-white/10 overflow-hidden rounded border border-white/10 bg-white/[0.04]">
+            <ul className="depth-band-panel divide-y divide-white/10 overflow-hidden rounded-xl">
               {sampleJobs.map(({key, tag}) => (
-                <li
-                  key={key}
-                  className="group/job flex cursor-pointer items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.07]"
+                <li key={key}>
+                <Link
+                  href="/jobs"
+                  className="group/job flex items-center gap-4 px-5 py-4 transition-colors hover:bg-white/[0.07]"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-white/10 bg-white/[0.06] font-display text-base italic text-zinc-200">
                     {t(`${key}.company`)[0]}
@@ -374,6 +407,7 @@ export default async function HomePage({
                   >
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
+                </Link>
                 </li>
               ))}
             </ul>
@@ -381,13 +415,109 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="scroll-mt-24 bg-zinc-50">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="text-[11px] font-ui font-semibold uppercase tracking-[0.22em] text-zinc-950">
-            » {t('eyebrowPricing')}
+      {/* How it works — depth panels */}
+      <section id="how" className="scroll-mt-24 border-y border-[var(--panel-rule)] bg-[var(--panel)]">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="depth-heading font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
+            {t('howTitle')}
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-7 text-zinc-600">{t('howSub')}</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {(['how1', 'how2', 'how3'] as const).map((key, i) => (
+              <div key={key} className="depth-panel rounded-xl">
+                <div className="depth-panel-head">
+                  <h3 className="depth-heading text-base font-semibold text-zinc-950">
+                    {String(i + 1).padStart(2, '0')} · {t(`${key}Title`)}
+                  </h3>
+                </div>
+                <p className="text-sm leading-6 text-zinc-600">{t(`${key}Body`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24 bg-white">
+        <div className="mx-auto max-w-3xl px-6 py-20">
+          <div className="depth-faq-head rounded-t-lg py-4">
+            <h2 className="depth-heading font-display text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+              {t('faqTitle')}
+            </h2>
+          </div>
+          <div className="depth-faq-list rounded-b-lg">
+            {(['faq1', 'faq2', 'faq3', 'faq4'] as const).map((key) => (
+              <details key={key}>
+                <summary>{t(`${key}Q`)}</summary>
+                <div>{t(`${key}A`)}</div>
+              </details>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm text-zinc-500">
+            <Link href="/faq" className="font-semibold text-zinc-950 underline underline-offset-4">
+              {t('faqMore')}
+            </Link>
           </p>
-          <h2 className="mt-3 font-alt font-medium text-4xl tracking-tight text-zinc-900 sm:text-5xl">
+        </div>
+      </section>
+
+      {/* Tools strip */}
+      <section id="tools" className="scroll-mt-24 border-y border-zinc-200 bg-white">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="depth-heading font-display text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
+            {t('toolsTitle')}
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-600">{t('toolsSub')}</p>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {href: '/app/cv/new', title: t('toolCv'), desc: t('toolCvDesc')},
+              {href: '/app/ats-check', title: t('toolAts'), desc: t('toolAtsDesc')},
+              {href: '/app/cover-letter', title: t('toolCl'), desc: t('toolClDesc')},
+              {href: '/templates', title: t('toolWord'), desc: t('toolWordDesc')},
+            ].map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="depth-tile rounded-xl p-5 transition hover:border-zinc-950"
+              >
+                <h3 className="text-sm font-bold text-zinc-950">{tool.title}</h3>
+                <p className="mt-2 text-xs leading-5 text-zinc-500">{tool.desc}</p>
+                <span className="mt-4 inline-flex text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950">
+                  {t('toolOpen')} →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Social proof */}
+      <section id="stories" className="scroll-mt-24 bg-zinc-950 depth-band-dark">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="depth-heading depth-heading--light font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            {t('storiesTitle')}
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">{t('storiesSub')}</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {(['story1', 'story2', 'story3'] as const).map((key) => (
+              <blockquote key={key} className="rounded-xl border border-white/10 bg-white/[0.04] p-6">
+                <p className="text-sm leading-6 text-zinc-200">&ldquo;{t(`${key}Quote`)}&rdquo;</p>
+                <footer className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-[#ffd900]">
+                  {t(`${key}Name`)}
+                  <span className="mt-1 block font-medium normal-case tracking-normal text-zinc-500">
+                    {t(`${key}Role`)}
+                  </span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="depth-section--paper scroll-mt-24">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <h2 className="depth-heading font-display text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
             {t('pricingTitle')}
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-600">{t('pricingSub')}</p>
@@ -395,10 +525,10 @@ export default async function HomePage({
             {plans.map((plan) => (
               <div
                 key={plan.name}
-                className={`relative flex flex-col rounded p-7 transition duration-200 ${
+                className={`depth-card relative flex flex-col rounded-xl p-7 transition duration-200 ${
                   plan.featured
-                    ? 'border-2 border-zinc-950 bg-white shadow-[8px_8px_0_#ffd900] lg:-translate-y-2'
-                    : 'border-2 border-zinc-200 bg-white hover:-translate-y-0.5 hover:border-zinc-950 hover:shadow-[6px_6px_0_rgba(24,24,27,0.15)]'
+                    ? 'depth-metric--accent lg:-translate-y-2 ring-2 ring-zinc-950'
+                    : 'hover:-translate-y-1'
                 }`}
               >
                 {plan.badge && (
@@ -426,10 +556,8 @@ export default async function HomePage({
                 </ul>
                 <Link
                   href="/signup"
-                  className={`mt-8 flex h-11 items-center justify-center rounded text-xs font-ui font-bold uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-px ${
-                    plan.featured
-                      ? 'bg-zinc-950 text-[#ffd900] shadow-md hover:bg-zinc-800 hover:shadow-lg'
-                      : 'border border-zinc-900 text-zinc-900 hover:bg-zinc-900 hover:text-[#ffd900]'
+                  className={`mt-8 flex h-11 items-center justify-center rounded text-xs font-ui font-bold uppercase tracking-[0.12em] ${
+                    plan.featured ? 'depth-cta depth-cta--ink' : 'depth-cta--ghost'
                   }`}
                 >
                   {t('planCta')}
@@ -440,12 +568,11 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Final CTA — black panel echoing the jobs band */}
+      {/* Final CTA */}
       <section className="px-6 py-24">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-lg border-2 border-zinc-950 bg-zinc-950 px-8 py-20 text-center shadow-[10px_10px_0_#ffd900]">
-          {/* faint » glyph texture */}
+        <div className="depth-card depth-card--float relative mx-auto max-w-6xl overflow-hidden rounded-xl bg-zinc-950 px-8 py-20 text-center ring-1 ring-zinc-950">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
-            {['5%','30%','62%','86%'].map((x, i) => (
+            {['5%', '30%', '62%', '86%'].map((x, i) => (
               <span
                 key={x}
                 className="absolute font-bold text-[#ffd900]"
@@ -455,13 +582,13 @@ export default async function HomePage({
               </span>
             ))}
           </div>
-          <h2 className="relative mx-auto max-w-2xl font-alt font-medium text-4xl tracking-tight text-white sm:text-5xl">
+          <h2 className="relative mx-auto max-w-2xl font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             {t('ctaTitle')}
           </h2>
           <p className="relative mx-auto mt-5 max-w-md text-lg leading-8 text-zinc-400">{t('ctaSub')}</p>
           <Link
             href="/signup"
-            className="relative mt-9 inline-flex items-center rounded bg-[#ffd900] px-9 py-4 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-950 shadow-lg shadow-[#ffd900]/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#ffd900]/30"
+            className="depth-cta relative mt-9 inline-flex items-center rounded px-9 py-4 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-950"
           >
             {t('ctaButton')}
           </Link>

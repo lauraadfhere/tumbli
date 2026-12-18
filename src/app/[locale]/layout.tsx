@@ -8,6 +8,7 @@ import {routing} from '@/i18n/routing';
 import CookieBanner from '@/components/CookieBanner';
 import ChatBot from '@/components/ChatBot';
 import '../globals.css';
+import '../depth.css';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',

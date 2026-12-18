@@ -6,10 +6,10 @@ import {useRouter} from '@/i18n/navigation';
 import {useSearchParams} from 'next/navigation';
 import Parse, {initParse} from '@/lib/parse';
 import {CV_TEMPLATES, starterCvData, type CvTemplate} from '@/lib/cv';
-import TemplateThumb from './TemplateThumb';
 import CvChatCreator from './CvChatCreator';
 import Spinner from './Spinner';
 import {incrementTemplateUsage} from '@/lib/templates';
+import TemplateThumb from './TemplateThumb';
 
 export default function NewCvPicker() {
   const t = useTranslations('CvNew');
@@ -96,25 +96,34 @@ export default function NewCvPicker() {
           {error}
         </div>
       )}
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="cv-cover-shelf mt-8 !grid-cols-2 lg:!grid-cols-3 xl:!grid-cols-5">
         {CV_TEMPLATES.map((template) => (
           <button
             key={template}
+            type="button"
             onClick={() => pick(template)}
             disabled={creating !== null}
             className="group text-left disabled:opacity-60"
           >
-            <div className="relative rounded border border-zinc-200 bg-white p-3 transition group-hover:border-white/30 group-hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.3)]">
-              <TemplateThumb variant={template} />
-              <span className="absolute left-2 top-2 rounded-full bg-zinc-950 px-2 py-0.5 font-ui text-[9px] font-bold uppercase tracking-wide text-[#ffd900]">
-                {t('prefilled')}
+            <div className="cv-cover relative mb-3 bg-white transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[var(--shadow-float)]">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-0 z-10 w-[3px] bg-zinc-950" />
+              <div className="aspect-[2/3] w-full overflow-hidden bg-[#f7f6f2] p-3">
+                <div className="h-full overflow-hidden rounded-[2px] border border-zinc-200/80 bg-white">
+                  <TemplateThumb variant={template} />
+                </div>
+              </div>
+              <span className="absolute end-2 top-2 rounded bg-zinc-950/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#ffd900]">
+                ATS · {t('prefilled')}
               </span>
-            </div>
-            <div className="mt-3 flex items-center justify-between px-1">
-              <span className="text-sm font-medium text-zinc-800">
+              <span className="absolute inset-x-3 bottom-3 translate-y-1 rounded bg-[#ffd900] py-2 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-950 opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
                 {creating === template ? t('creating') : templateLabels[template]}
               </span>
-              <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-zinc-400">
+            </div>
+            <div className="flex items-center justify-between gap-2 px-0.5">
+              <span className="text-sm font-semibold text-zinc-900">
+                {creating === template ? t('creating') : templateLabels[template]}
+              </span>
+              <span className="rounded-full border border-zinc-300 bg-white px-2 py-0.5 text-[10px] font-medium text-zinc-500">
                 ATS
               </span>
             </div>

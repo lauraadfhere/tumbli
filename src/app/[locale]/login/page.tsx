@@ -10,7 +10,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f4f4f3] px-6 py-14">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--surface-muted)] px-6 py-14">
       <LoginForm />
     </div>
   );

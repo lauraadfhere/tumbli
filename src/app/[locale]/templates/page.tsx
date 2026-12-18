@@ -1,11 +1,15 @@
 import {setRequestLocale, getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import Wordmark from '@/components/Wordmark';
 import TemplatesGallery, {type GalleryItem} from '@/components/TemplatesGallery';
+import WordLibraryBrowser from '@/components/WordLibraryBrowser';
 import {CV_TEMPLATES, type CvTemplate} from '@/lib/cv';
+import {WORD_LIBRARY} from '@/lib/word-library';
 
 const PERSONA: Record<CvTemplate, {key: string; users: string; docx?: string}> = {
-  classic: {key: 'classic', users: '98K'},
+  classic: {key: 'classic', users: '98K', docx: '/WORDTEMPLATES/cv-classic.docx'},
   modern: {key: 'modern', users: '158K'},
   minimal: {key: 'minimal', users: '76K'},
   serif: {key: 'serif', users: '135K', docx: '/WORDTEMPLATES/cv-serif.docx'},
@@ -44,24 +48,28 @@ export default async function TemplatesPage({
   }));
 
   return (
-    <div className="min-h-screen bg-zinc-100">
-      <section className="border-b-2 border-zinc-900/85 bg-[#ffd900]">
+    <div className="site-shell min-h-screen">
+      <Navbar lightHero />
+      <section className="depth-section--yellow border-b border-[var(--panel-rule)] pt-16">
         <div className="mx-auto max-w-6xl px-6 py-14 text-center">
           <div className="flex justify-center">
             <Wordmark size="text-[1.6rem]" />
           </div>
-          <p className="mt-5 font-ui text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-700">{t('eyebrow')}</p>
-          <h1 className="mt-2 font-semibold text-4xl tracking-tight text-zinc-950 [font-family:Arial,Helvetica,sans-serif] sm:text-5xl">
+          <h1 className="depth-heading mx-auto mt-5 justify-center font-display text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
             {t('title')}
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-zinc-800">{t('sub')}</p>
+          <p className="mx-auto mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-700">
+            {WORD_LIBRARY.count.toLocaleString()} Word templates ready
+          </p>
         </div>
       </section>
 
-      {/* CV templates — dark showcase */}
-      <section className="bg-zinc-950">
+      <section className="depth-band-dark">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white/50">{t('cvSection')}</h2>
+          <h2 className="depth-heading depth-heading--light text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+            {t('cvSection')}
+          </h2>
           <div className="mt-6">
             <TemplatesGallery
               items={items}
@@ -78,13 +86,37 @@ export default async function TemplatesPage({
         </div>
       </section>
 
-      {/* Cover letter presets */}
+      <section className="border-t border-[var(--panel-rule)] bg-[var(--panel)]">
+        <div className="mx-auto max-w-6xl px-6 py-14">
+          <h2 className="depth-heading mb-6 text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">
+            {t('librarySection')}
+          </h2>
+          <WordLibraryBrowser
+            labels={{
+              title: t('libraryTitle'),
+              sub: t('librarySub'),
+              search: t('librarySearch'),
+              layout: t('libraryLayout'),
+              industry: t('libraryIndustry'),
+              level: t('libraryLevel'),
+              all: t('libraryAll'),
+              download: t('libraryDownload'),
+              useInEditor: t('libraryUse'),
+              showing: t('libraryShowing'),
+              empty: t('libraryEmpty'),
+              prev: t('libraryPrev'),
+              next: t('libraryNext'),
+            }}
+          />
+        </div>
+      </section>
+
       <section className="border-t border-zinc-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-14">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">{t('clSection')}</h2>
+          <h2 className="depth-heading text-sm font-bold uppercase tracking-[0.18em] text-zinc-500">{t('clSection')}</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {LETTER_PRESETS.map((p) => (
-              <div key={p} className="rounded-2xl border-2 border-zinc-200 bg-zinc-50 p-6 transition hover:border-[#027564]">
+              <div key={p} className="depth-tile rounded-xl p-6">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-950 text-[#ffd900]">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M4 5h16v14H4zM4 7l8 6 8-6" />
@@ -103,6 +135,8 @@ export default async function TemplatesPage({
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

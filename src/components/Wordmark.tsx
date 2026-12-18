@@ -13,11 +13,11 @@ export default function Wordmark({
   return (
     <span className={`inline-flex items-center ${size} ${className}`}>
       <Image
-        src="/risette2.png"
-        alt="Risette"
+        src="/brand/tumbli-logo.png"
+        alt="Tumbli"
         width={1024}
-        height={140}
-        className={`h-[1.15em] w-auto ${dark ? 'invert' : ''}`}
+        height={220}
+        className={`h-[1.35em] w-auto ${dark ? 'brightness-0 invert' : ''}`}
         priority
       />
     </span>

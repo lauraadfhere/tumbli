@@ -13,7 +13,7 @@ function Caret({light}: {light: boolean}) {
       width="8"
       height="5"
       viewBox="0 0 10 7"
-      fill={light ? '#fff' : '#027564'}
+      fill={light ? '#fff' : '#18181b'}
       aria-hidden="true"
       className="mt-px transition-transform duration-150 group-hover:rotate-180"
     >
@@ -23,7 +23,7 @@ function Caret({light}: {light: boolean}) {
 }
 
 const dropItemClass =
-  'block px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-[#027564]';
+  'block px-4 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-[var(--panel)] hover:text-zinc-950';
 
 function NavDropdown({
   label,
@@ -38,16 +38,15 @@ function NavDropdown({
     <div className="group relative">
       <button
         className={`flex items-center gap-1 text-[11px] font-ui font-bold uppercase tracking-[0.15em] transition-colors ${
-          light ? 'link-wave-light text-white/85 hover:text-white' : 'link-wave text-zinc-700 hover:text-zinc-950'
+          light ? 'link-wave-light text-white/85 hover:text-white' : 'link-wave text-zinc-800 hover:text-zinc-950'
         }`}
       >
         {label}
         <Caret light={light} />
       </button>
       <div className="invisible absolute start-0 top-full pt-2.5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
-        {/* triangle pointer */}
-        <span className="absolute start-4 top-[5px] z-10 h-2.5 w-2.5 rotate-45 border-l border-t border-zinc-200 bg-white" />
-        <div className="w-48 overflow-hidden rounded border border-zinc-200 bg-white py-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]">
+        <span className="absolute start-4 top-[5px] z-10 h-2.5 w-2.5 rotate-45 border-l border-t border-[var(--panel-rule)] bg-white" />
+        <div className="site-header-dropdown w-52 overflow-hidden rounded py-1.5">
           {items.map((item) => (
             <Link key={item.href + item.label} href={item.href} className={dropItemClass}>
               {item.label}
@@ -69,7 +68,7 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, {passive: true});
     return () => window.removeEventListener('scroll', onScroll);
@@ -81,27 +80,29 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
     router.refresh();
   }
 
-  const onHero = !lightHero && !scrolled;
+  /** Dark-surface hero (rare): white links. Yellow/paper hero: ink links. */
+  const inkNav = lightHero || scrolled;
+  const headerClass = [
+    'site-header',
+    scrolled ? 'site-header--scrolled' : lightHero ? 'site-header--solid' : 'site-header--hero',
+  ].join(' ');
+
   const linkClass = `flex items-center gap-1 text-[11px] font-ui font-bold uppercase tracking-[0.15em] transition-colors ${
-    onHero ? 'link-wave-light text-white/85 hover:text-white' : 'link-wave text-zinc-700 hover:text-zinc-950'
+    inkNav ? 'link-wave text-zinc-800 hover:text-zinc-950' : 'link-wave-light text-white/85 hover:text-white'
   }`;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
-        scrolled ? 'border-b border-zinc-950/10 bg-[#ffd900]/95 backdrop-blur-sm' : 'bg-transparent'
-      }`}
-    >
+    <header className={headerClass}>
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" aria-label="Risette home">
-          <Wordmark dark={onHero} size="text-[1.4rem]" />
+        <Link href="/" aria-label="Tumbli home">
+          <Wordmark dark={!inkNav} size="text-[1.4rem]" />
         </Link>
         <div className="hidden items-center gap-7 lg:flex">
           <NavDropdown
-            light={onHero}
+            light={!inkNav}
             label={t('resume')}
             items={[
-              {label: t('ddBuildCv'), href: '/signup'},
+              {label: t('ddBuildCv'), href: '/app/cv/new'},
               {label: t('ddTemplates'), href: '/templates'},
               {label: t('ddMyCvs'), href: '/app'},
             ]}
@@ -110,33 +111,38 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
             {t('findJobs')}
           </Link>
           <NavDropdown
-            light={onHero}
+            light={!inkNav}
             label={t('tools')}
             items={[
               {label: t('ddAtsCheck'), href: '/app/ats-check'},
               {label: t('ddCoverLetter'), href: '/app/cover-letter'},
+              {label: t('ddTemplates'), href: '/templates'},
+              {label: t('ddBuildCv'), href: '/app/cv/new'},
             ]}
           />
           <NavDropdown
-            light={onHero}
+            light={!inkNav}
             label={t('organizations')}
             items={[
-              {label: t('ddPostJob'), href: '/signup'},
+              {label: t('ddPostJob'), href: '/app/post-job'},
               {label: t('ddEmployerPricing'), href: '/pricing'},
             ]}
           />
           <Link href="/pricing" className={linkClass}>
             {t('pricing')}
           </Link>
+          <Link href="/faq" className={linkClass}>
+            FAQ
+          </Link>
         </div>
         <div className="flex items-center gap-3">
-          <LanguageSwitcher dark={onHero} />
+          <LanguageSwitcher dark={!inkNav} />
           {user ? (
             <div className="relative">
               <button
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label={tp('profileTitle')}
-                className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-zinc-950 text-xs font-bold text-[#ffd900] ring-2 ring-transparent transition hover:ring-[#027564]"
+                className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-zinc-950 text-xs font-bold text-[#ffd900] shadow-[var(--elev-1)] ring-2 ring-zinc-950/10 transition hover:ring-zinc-950"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={(user.get('avatarUrl') as string) || '/default-avatar.png'} alt="" className="h-full w-full object-cover" />
@@ -149,8 +155,8 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
                     onClick={() => setMenuOpen(false)}
                     tabIndex={-1}
                   />
-                  <div className="absolute end-0 top-11 z-20 w-56 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-[0_24px_60px_-16px_rgba(0,0,0,0.3)]">
-                    <div className="border-b border-zinc-100 px-4 py-3">
+                  <div className="site-header-dropdown absolute end-0 top-11 z-20 w-56 overflow-hidden rounded-xl py-0">
+                    <div className="border-b border-[var(--panel-rule)] px-4 py-3">
                       <p className="truncate text-sm font-semibold text-zinc-900">
                         {(user.get('fullName') as string | undefined) || user.getEmail()}
                       </p>
@@ -166,11 +172,17 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
                       <Link href="/app/cover-letter" onClick={() => setMenuOpen(false)} className={dropItemClass}>
                         {td('coverLetter')}
                       </Link>
+                      <Link href="/templates" onClick={() => setMenuOpen(false)} className={dropItemClass}>
+                        {t('ddTemplates')}
+                      </Link>
                     </div>
-                    <div className="border-t border-zinc-100 py-1.5">
+                    <div className="border-t border-[var(--panel-rule)] py-1.5">
                       <button
-                        onClick={() => { setMenuOpen(false); handleLogout(); }}
-                        className="block w-full px-4 py-2 text-start text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-950"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          handleLogout();
+                        }}
+                        className="block w-full px-4 py-2 text-start text-sm font-medium text-zinc-600 transition-colors hover:bg-[var(--panel)] hover:text-zinc-950"
                       >
                         {t('logout')}
                       </button>
@@ -181,19 +193,12 @@ export default function Navbar({lightHero = false}: {lightHero?: boolean}) {
             </div>
           ) : (
             <>
-              <Link
-                href="/login"
-                className={`text-xs font-ui font-bold uppercase tracking-[0.1em] transition-colors ${
-                  onHero
-                    ? 'link-wave-light text-white/85 hover:text-white'
-                    : 'link-wave text-zinc-700 hover:text-zinc-950'
-                }`}
-              >
+              <Link href="/login" className={linkClass}>
                 {t('login')}
               </Link>
               <Link
                 href="/signup"
-                className="text-xs font-ui font-bold uppercase tracking-[0.1em] text-zinc-950 underline decoration-[3px] decoration-[#027564] underline-offset-[5px] transition-colors hover:text-[#027564]"
+                className="depth-cta depth-cta--ink inline-flex items-center rounded px-3.5 py-2 text-[11px] font-ui font-bold uppercase tracking-[0.12em]"
               >
                 {t('buildCta')}
               </Link>

@@ -6,7 +6,7 @@ export default async function AuthPanel() {
   const points = [t('panelPoint1'), t('panelPoint2'), t('panelPoint3')];
 
   return (
-    <div className="hidden flex-col justify-between bg-[#ffd900] p-12 lg:flex">
+    <div className="depth-section--yellow hidden flex-col justify-between border-e border-[var(--panel-rule)] p-12 shadow-[var(--highlight)] lg:flex">
       <Wordmark size="text-[1.75rem]" />
       <div>
         <h2 className="max-w-md font-display text-5xl leading-[1.05] tracking-tight text-zinc-950">
@@ -32,7 +32,7 @@ export default async function AuthPanel() {
         </ul>
       </div>
       <p className="font-ui text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-700">
-        Risette®
+        Tumbli®
       </p>
     </div>
   );

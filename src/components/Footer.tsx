@@ -37,15 +37,15 @@ export default async function Footer() {
   ];
 
   const legalLinks = [
-    {label: t('aboutUs'), href: '/#features'},
+    {label: t('aboutUs'), href: '/about'},
     {label: t('termsCond'), href: '/terms'},
     {label: t('privacyPol'), href: '/privacy'},
     {label: t('affiliates'), href: '/#pricing'},
-    {label: t('contactUs'), href: 'mailto:hello@risette.app'},
-    {label: t('faqs'), href: '/#pricing'},
-    {label: t('accessibility'), href: '/'},
+    {label: t('contactUs'), href: '/contact'},
+    {label: t('faqs'), href: '/faq'},
+    {label: t('accessibility'), href: '/about'},
     {label: t('cookies'), href: '/privacy'},
-    {label: t('sitemap'), href: '/'},
+    {label: t('sitemap'), href: '/templates'},
   ];
 
   const socials = [
@@ -74,8 +74,8 @@ export default async function Footer() {
 
   return (
     <footer>
-      {/* Red band — echoes the IESE "Questions?" block */}
-      <div className="bg-[#027564]">
+      {/* Contact band — yellow field, ink type (krabben/Tumbli) */}
+      <div className="depth-footer-top bg-[#ffd900]">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[1fr_2fr]">
           <div>
             <svg
@@ -83,7 +83,7 @@ export default async function Footer() {
               height="34"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#fff"
+              stroke="#18181b"
               strokeWidth="1.5"
               aria-hidden="true"
             >
@@ -92,24 +92,24 @@ export default async function Footer() {
               <rect x="17" y="14" width="5" height="7" rx="2" />
               <path d="M20 19a2 2 0 0 1-2 2h-3" />
             </svg>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight text-zinc-950">
               {t('questions')}
             </h2>
-            <p className="mt-1.5 text-white/80">{t('happyToHelp')}</p>
-            <a
-              href="mailto:hello@risette.app"
-              className="mt-6 inline-flex items-center gap-2 rounded bg-zinc-950 px-5 py-3 text-xs font-ui font-bold uppercase tracking-[0.12em] text-white shadow-md transition-all duration-200 hover:-translate-y-px hover:bg-zinc-800 hover:shadow-lg"
+            <p className="mt-1.5 text-zinc-800">{t('happyToHelp')}</p>
+            <Link
+              href="/contact"
+              className="depth-cta mt-6 inline-flex items-center gap-2 rounded px-5 py-3 text-xs font-ui font-bold uppercase tracking-[0.12em] text-zinc-950"
             >
               {t('getInTouch')}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M5 12h14m0 0-6-6m6 6-6 6" />
               </svg>
-            </a>
+            </Link>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-xs font-ui font-bold uppercase tracking-[0.14em] text-white">
+                <h3 className="text-xs font-ui font-bold uppercase tracking-[0.14em] text-zinc-950">
                   {col.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -117,7 +117,7 @@ export default async function Footer() {
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="link-wave-light text-sm text-white/75 transition-colors hover:text-white"
+                        className="link-wave-dark text-sm text-zinc-800 transition-colors hover:text-zinc-950"
                       >
                         {link.label}
                       </Link>
@@ -130,7 +130,7 @@ export default async function Footer() {
         </div>
       </div>
       {/* Bottom strip — centered legal links + socials, like the reference */}
-      <div className="bg-zinc-950">
+      <div className="depth-footer-bottom">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-7 px-6 py-12">
           <nav className="flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2">
             {legalLinks.map((link, i) => (
@@ -163,7 +163,7 @@ export default async function Footer() {
           </div>
           <div className="flex max-w-3xl flex-col items-center gap-1.5 text-center">
             <span className="text-xs font-medium text-zinc-400">
-              © {year} Risette Ltd. {t('rights')}
+              © {year} Tumbli Ltd. {t('rights')}
             </span>
             <span className="text-[10px] leading-4 text-zinc-500">
               {t('legalEntity')}
